@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.0.1 - 2026-11-30
+
+### Bug Fixes
+- **OmniWM timeouts**: Spaces queries now allow 5 seconds (up from 2) before the circuit breaker trips. OmniWM's AX-backed CLI can stall for seconds while apps launch or windows churn; the short ceiling produced `barik: OmniWM ... timed out` lines and a 60-second Spaces pause. Healthy queries still return in 30-60 ms.
+
+## 2.0.0 - 2026-11-30
+
+### Rewrite
+- **Native Rust app**: The menu bar is now built from `barik-rs/` instead of SwiftUI. It uses the same bundle id and reads `~/.barik-config.toml` unchanged, so it replaces the Swift app in place.
+- **All widgets ported**: The full widget set is available, including Clipboard, OpenCode Usage, Spaces (yabai/AeroSpace/OmniWM), WireGuard, Syncthing, Now Playing, Weather and the usage widgets.
+- **Quieter at idle**: One thread per data source with no overlapping refreshes; hidden widgets stop their pollers; external commands have hard timeouts and are killed with their children; one shared HTTPS client; wallpaper blur and album art are off the main thread.
+- **Universal builds**: `UNIVERSAL=1 scripts/bundle.sh` produces an Apple Silicon + Intel bundle; `scripts/install.sh` installs it over the previous app and keeps a rollback copy.
+
+### Bug Fixes
+- **Battery pill**: The percentage now sits inside a solid capsule matching the Swift build.
+- **Build architecture**: `bundle.sh` defaults to the host architecture instead of always building arm64.
+- **macOS tests**: The loopback interface test uses `lo0` on macOS.
+
 ## 1.9.1 - 2026-11-11
 
 ### Bug Fixes

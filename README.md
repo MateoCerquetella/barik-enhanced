@@ -1,10 +1,13 @@
 # Barik Enhanced
 
-[![Version](https://img.shields.io/badge/version-1.9.1-blue.svg)](https://github.com/MateoCerquetella/barik-enhanced/releases/tag/v1.9.1)
+[![Version](https://img.shields.io/badge/version-2.0.1-blue.svg)](https://github.com/MateoCerquetella/barik-enhanced/releases/tag/v2.0.1)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![macOS](https://img.shields.io/badge/macOS-14.0%2B-black.svg)](https://github.com/MateoCerquetella/barik-enhanced)
 
-A custom, fully configurable menu bar for macOS. Built on top of [Barik](https://github.com/mocki-toki/barik) with new widgets, drag-and-drop configuration, performance optimizations, and more.
+A custom, fully configurable menu bar for macOS. Barik Enhanced started as a
+SwiftUI fork of [Barik](https://github.com/mocki-toki/barik) and is now a native
+Rust app in [`barik-rs/`](barik-rs), with the same `~/.barik-config.toml`
+format and the same bundle id, so it replaces the Swift app in place.
 
 ![Menu Bar](resources/screenshots/menubar-full.png)
 
@@ -35,6 +38,8 @@ Right-click the menu bar or click the gear icon to open the visual configurator.
 | **Meetings** | Current/next Meet, Zoom, or Teams call with one-click join |
 | **Claude Usage** | Claude API rate limit tracking with configurable alert thresholds |
 | **Codex Usage** | OpenAI Codex usage monitoring with configurable alert thresholds |
+| **OpenCode Usage** | OpenCode usage monitoring with configurable alert thresholds |
+| **Clipboard** | Clipboard history with compact previews |
 | **Pomodoro** | Focus timer with work/break cycles |
 | **Disk Usage** | Storage monitor with capacity bar |
 | **Uptime** | System uptime display |
@@ -61,27 +66,84 @@ Click the gear icon at the end of the bar to access:
 ## Installation
 
 ### Homebrew (Recommended)
+
 ```bash
-brew tap MateoCerquetella/barik-enhanced
+brew tap mateocerquetella/barik-enhanced
 brew install --cask barik-enhanced
 ```
 
+Upgrade later with:
+
+```bash
+brew upgrade --cask barik-enhanced
+```
+
+The cask installs a universal build (Apple Silicon + Intel) to
+`/Applications/Barik Enhanced.app`.
+
+The app is ad-hoc signed, not notarized. If macOS blocks the first launch,
+Control-click `Barik Enhanced.app` in Applications and choose **Open**. If no
+prompt appears and the bar never starts, clear the quarantine flag and reopen:
+
+```bash
+xattr -dr com.apple.quarantine "/Applications/Barik Enhanced.app"
+open -a "Barik Enhanced"
+```
+
+### Manual Download
+
+Download the latest `BarikEnhanced.zip` from
+[Releases](https://github.com/MateoCerquetella/barik-enhanced/releases), unzip
+it, move `Barik Enhanced.app` to `/Applications`, and open it.
+
 ### From Source
+
+Requirements: macOS 14+, the Xcode Command Line Tools, and Rust
+(install from <https://rustup.rs>; the install script offers to do it for you).
+
 ```bash
 git clone https://github.com/MateoCerquetella/barik-enhanced.git
-cd barik-enhanced
-open BarikEnhanced.xcodeproj
+cd barik-enhanced/barik-rs
+scripts/install.sh
 ```
-Build and run with Xcode (Cmd+R).
+
+`install.sh` builds the app, quits the running copy, keeps the current
+`/Applications/Barik Enhanced.app` as `Barik Enhanced (previous).app`, installs
+the new build, and launches it. For an Apple Silicon + Intel build:
+
+```bash
+UNIVERSAL=1 scripts/install.sh
+```
+
+For development, build the bundle and open it directly:
+
+```bash
+cd barik-rs
+scripts/bundle.sh
+open "target/Barik Enhanced.app"
+
+# or run without a bundle
+cargo run --release
+```
+
+Use the `.app` for daily use: Launch at Login, the About panel, and the
+calendar, location and automation permission prompts need a real bundle.
 
 ### Requirements
+
 - macOS 14.0+
-- Xcode 15+
-- A window manager like [AeroSpace](https://github.com/nikitabobko/AeroSpace), [yabai](https://github.com/koekeishiya/yabai) or OmniWM (optional, for Spaces widget)
+- A window manager like [AeroSpace](https://github.com/nikitabobko/AeroSpace),
+  [yabai](https://github.com/koekeishiya/yabai) or OmniWM (optional, for the
+  Spaces widget)
+- Source builds only: Xcode Command Line Tools and Rust
+
+The original SwiftUI implementation remains in `BarikEnhanced/` and
+`BarikEnhanced.xcodeproj` for reference and rollback. The shipping app is the
+Rust build in `barik-rs/`.
 
 ## Configuration
 
-Barik Enhanced uses a TOML config file at `~/.barik-config.toml`. Edit it manually or use the built-in widget configurator.
+Barik Enhanced uses a TOML config file at `~/.barik-config.toml`. Edit it manually or use the built-in widget configurator. The Rust build reads the same file as the Swift app.
 
 ### Example Configuration
 ```toml
@@ -164,6 +226,10 @@ critical-threshold = 80
 warning-threshold = 60
 critical-threshold = 80
 
+[widgets.default.opencode-usage]
+warning-threshold = 60
+critical-threshold = 80
+
 [widgets.default.pomodoro]
 work-duration = 25       # minutes
 short-break = 5
@@ -173,16 +239,16 @@ pomodoros-before-long-break = 4
 
 ### Available Widget IDs
 ```
-default.spaces          default.nowplaying      default.weather
-default.cpuram          default.networkactivity  default.volume
-default.microphone      default.brightness      default.network
-default.wireguard       default.syncthing       default.battery
+default.spaces           default.nowplaying       default.weather
+default.cpuram           default.networkactivity  default.volume
+default.microphone       default.brightness       default.network
+default.wireguard        default.syncthing        default.battery
 default.time
-default.meetings        default.clipboard       default.dnd
-default.disk            default.uptime          default.pomodoro
-default.performance     default.keyboardlayout  default.claude-usage
-default.codex-usage     default.countdown       spacer
-divider
+default.meetings         default.clipboard        default.dnd
+default.disk             default.uptime           default.pomodoro
+default.performance      default.keyboardlayout   default.claude-usage
+default.codex-usage      default.opencode-usage   default.countdown
+spacer                   divider
 ```
 
 The WireGuard widget reads every configured macOS tunnel state, follows the first
@@ -206,12 +272,35 @@ key. A peer's RAM requires querying that peer's own API.
 
 ## Performance
 
-Barik Enhanced is optimized for minimal resource usage:
-- All widget managers use the singleton pattern (one timer per manager)
-- Change detection prevents unnecessary SwiftUI redraws
-- Background thread polling for system metrics
-- Debounced config file watching
-- Runs as a daemon (no Dock icon)
+The Rust build is designed to stay idle-quiet:
+
+- One background thread per data source; a refresh never overlaps the previous
+  one, so slow sources cannot pile up.
+- A widget only exists while listed in `widgets.displayed`; removing it stops
+  its pollers.
+- External commands (yabai, AeroSpace, OmniWM, WireGuard, ps, ...) run with hard
+  timeouts, in their own process group, and are killed with their children.
+- One shared HTTPS client serves every widget.
+- Wallpaper blur and album-art downloads run off the main thread.
+- Redraws are coalesced and skipped when nothing changed.
+- Runs as an accessory app with no Dock icon.
+
+## Development
+
+```bash
+# from the repository root
+cd barik-rs
+cargo test                       # portable core and widget logic
+cargo clippy --tests
+cargo fmt -- --check
+UNIVERSAL=1 scripts/bundle.sh    # universal, ad-hoc-signed app bundle
+```
+
+`barik-rs/src/ui/` holds the declarative view tree and layout engine;
+`barik-rs/src/platform/` is the only AppKit code. See
+[`barik-rs/README.md`](barik-rs/README.md) and
+[`barik-rs/PORTING.md`](barik-rs/PORTING.md) for the architecture and porting
+notes.
 
 ## Credits
 
