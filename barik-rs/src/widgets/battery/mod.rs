@@ -122,29 +122,31 @@ fn shape_at(shape: Shape, x: f64, y: f64, w: f64, h: f64, fill: Color) -> Node {
     Node::Shape { shape, fill, stroke: None, w: Some(w), h: Some(h) }.pad_edges(y, x, 0.0, 0.0)
 }
 
-/// Swift `BatteryBodyView` in a 30x10 box. The resizable `battery.0` SF Symbol
+/// Swift `BatteryBodyView` in a 30x14 box. The resizable `battery.0` SF Symbol
 /// is drawn as an outline plus terminal because the host cannot scale a symbol
-/// into an arbitrary frame.
+/// into an arbitrary frame. 14pt keeps the 12pt percentage inside the body.
 fn battery_body(mask: bool, show_percentage: bool, color: Color) -> Node {
     let mut parts = Vec::new();
     if show_percentage || !mask {
         parts.push(Node::Shape {
-            shape: Shape::Rounded(3.0),
+            shape: Shape::Rounded(5.0),
             fill: Color::CLEAR,
             stroke: Some((color, 1.0)),
             w: Some(27.0),
-            h: Some(10.0),
+            h: Some(14.0),
         });
-        parts.push(shape_at(Shape::Rounded(0.75), 27.5, 3.0, 1.5, 4.0, color));
+        parts.push(shape_at(Shape::Rounded(0.75), 27.5, 5.0, 1.5, 4.0, color));
     }
     if show_percentage || mask {
-        // `.padding(h 3, v 2).offset(x: -2)` or `.padding(h 4.4, v 3.5).offset(-1.77, 0.2)`.
-        let (x, y, w, h) = if show_percentage { (1.0, 2.0, 24.0, 6.0) } else { (2.63, 3.7, 21.2, 3.0) };
-        parts.push(shape_at(Shape::Rounded(2.0), x, y, w, h, color));
+        // `.padding(h 3, v 2).offset(x: -2)` or `.padding(h 4.4, v 3.5).offset(-1.77, 0.2)`,
+        // except the percentage fill covers the whole capsule so it reads as a solid pill.
+        let (x, y, w, h, radius) =
+            if show_percentage { (0.0, 0.0, 27.0, 14.0, 5.0) } else { (2.63, 4.9, 21.2, 4.2, 2.0) };
+        parts.push(shape_at(Shape::Rounded(radius), x, y, w, h, color));
     }
     zstack(parts).align(Align::Start).frame_spec(FrameSpec {
         w: Some(30.0),
-        h: Some(10.0),
+        h: Some(14.0),
         align_h: Align::Start,
         align_v: Align::Start,
         ..Default::default()
@@ -184,10 +186,10 @@ fn bar_content(b: &BatteryInfo, s: &Settings, theme: &Theme) -> Node {
     );
     // The inner `foregroundStyle` of Swift's BatteryText overrides `batteryTextColor`.
     let text_color = if s.show_percentage { theme.foreground_outside_invert } else { fg };
-    // Body is 10pt tall, centered against the 15pt text frame.
+    // Body is 14pt tall, centered against the 15pt text frame.
     zstack(vec![
-        track.pad_edges(2.5, 0.0, 0.0, 0.0),
-        fill.pad_edges(2.5, 0.0, 0.0, 0.0),
+        track.pad_edges(0.5, 0.0, 0.0, 0.0),
+        fill.pad_edges(0.5, 0.0, 0.0, 0.0),
         battery_text(b, s.show_percentage, text_color),
     ])
     .align(Align::Start)
@@ -331,10 +333,10 @@ mod tests {
         let sc = scene(&bar_content(&b, &s, &theme));
         assert_eq!(sc.size, Size::new(30.0, 15.0));
         let clip = sc.draws.iter().find_map(|d| if let Draw::Clip(r) = d { Some(*r) } else { None }).unwrap();
-        assert_eq!(clip, Rect::new(0.0, 2.5, 13.0, 10.0));
-        // The clipped inner fill keeps its full 24pt width and green color.
+        assert_eq!(clip, Rect::new(0.0, 0.5, 13.0, 14.0));
+        // The clipped inner fill keeps its full 27pt width and green color.
         assert!(sc.draws.iter().any(|d| matches!(d, Draw::Shape { rect, fill, .. }
-            if *fill == Color::GREEN && rect.w == 24.0 && rect.x == 1.0)));
+            if *fill == Color::GREEN && rect.w == 27.0 && rect.x == 0.0)));
         let texts: Vec<_> = sc
             .draws
             .iter()

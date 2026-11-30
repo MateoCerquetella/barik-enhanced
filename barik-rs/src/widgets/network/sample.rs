@@ -236,6 +236,7 @@ mod tests {
 
     #[test]
     fn loopback_is_live() {
-        assert!(live_interfaces().contains("lo"));
+        let name = if cfg!(target_os = "macos") { "lo0" } else { "lo" };
+        assert!(live_interfaces().contains(name));
     }
 }

@@ -11,7 +11,8 @@ VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
 APP="$ROOT/target/Barik Enhanced.app"
 
 TARGETS="aarch64-apple-darwin"
-[ "${UNIVERSAL:-0}" = 1 ] && TARGETS="$TARGETS x86_64-apple-darwin"
+[ "$(uname -m)" = x86_64 ] && TARGETS="x86_64-apple-darwin"
+[ "${UNIVERSAL:-0}" = 1 ] && TARGETS="aarch64-apple-darwin x86_64-apple-darwin"
 BINS=""
 for t in $TARGETS; do
     rustup target add "$t" >/dev/null 2>&1 || true
