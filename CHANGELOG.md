@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.9.1 - 2026-11-11
+
+### Bug Fixes
+- **Universal release build**: The published 1.9.0 ZIP contained an x86_64-only executable, so Apple Silicon Macs had to run it through Rosetta. Release builds now ship `arm64` and `x86_64` slices again.
+
+### Documentation
+- **WireGuard tunnel names**: Documented that `tunnel-name` must match the macOS service name from `scutil --nc list`. A tunnel renamed in the WireGuard app needs the same name in the widget configuration before its state can be reported.
+
+## 1.9.0 - 2026-11-02
+
+### New Features
+- **OmniWM spaces**: `default.spaces` now drives OmniWM (`omniwmctl`) alongside yabai and AeroSpace, including focusing a space or a window inside it. Set `omniwm.path` when `omniwmctl` is not in the app bundle or in a Homebrew prefix.
+
+### Bug Fixes
+- **Menu bar CPU burn**: The NET I/O widget no longer runs a `repeatForever` animation while traffic is flowing. The pulse was active for anything above 1 KB/s, so the perpetual animation kept the menu bar item re-laying out at display refresh rate the whole time the machine was online — measured at ~100% of a CPU core plus ~80% of WindowServer for three days straight. The glyph now fades once when traffic starts or stops and the 1 Hz trace carries the motion; the app idles at 1–2%.
+
+## 1.8.7 - 2026-10-23
+
+### Improvements
+- **Compact WireGuard status**: The menu-bar label shows only UP, OFF, PROBE, or CHECK. Profile names remain in the popup and tooltip.
+- **One-click profile switching**: Switch from the popup without manually disconnecting first. Barik stops other configured tunnels and waits for disconnection before starting the selected profile. A failed or uncertain disconnect prevents the new connection and reports an error.
+
+## 1.8.6 - 2026-10-22
+
+### New Features
+- **Multiple WireGuard profiles**: Configure several named tunnels in one widget, automatically follow the first connected profile, and switch tunnels from the popup without editing TOML.
+- **Per-profile health**: The compact label and popup follow the active profile, while gateway and peer probes run only for a connected tunnel.
+
+### Compatibility
+- **Legacy WireGuard configuration**: Existing `tunnel-name`, `gateway`, `refresh-interval`, and `peers` settings continue to behave as a single synthesized profile.
+
 ## 1.8.5 - 2026-10-22
 
 ### Improvements
