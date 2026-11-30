@@ -5,7 +5,11 @@
 use crate::cmd::{self, CmdError, Output};
 use std::time::{Duration, Instant};
 
-pub const TIMEOUT: Duration = Duration::from_secs(2);
+// OmniWM's AX-backed queries normally take 30-60 ms, but can block for
+// seconds while the focused app is busy (app launch, install, window churn).
+// 2 s tripped timeouts in normal use; the poller is on its own thread, so a
+// longer ceiling costs nothing when the server is healthy.
+pub const TIMEOUT: Duration = Duration::from_secs(5);
 const FAILURES_TO_OPEN: u32 = 3;
 const PAUSE: Duration = Duration::from_secs(60);
 

@@ -17,7 +17,7 @@ dependencies = [
 
 [[package]]
 name = "barik-enhanced"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "block2",
  "dispatch2",
