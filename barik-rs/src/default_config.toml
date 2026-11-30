@@ -1,0 +1,102 @@
+# If you installed yabai, aerospace or OmniWM without using Homebrew,
+# manually set the path to the binary. For example:
+#
+# yabai.path = "/run/current-system/sw/bin/yabai"
+# aerospace.path = ...
+# omniwm.path = "/Applications/OmniWM.app/Contents/MacOS/omniwmctl"
+
+theme = "system" # system, light, dark
+
+[widgets]
+displayed = [ # widgets on menu bar
+    "default.spaces",
+    "spacer",
+    "default.network",
+    "default.battery",
+    "default.cpuram",
+    "default.networkactivity",
+    "default.performance",
+    "default.reload",
+    "divider",
+    # { "default.time" = { time-zone = "America/Los_Angeles", format = "E d, hh:mm" } },
+    "default.time"
+]
+
+[widgets.default.spaces]
+space.show-key = true        # show space number (or character, if you use AeroSpace)
+window.show-title = true
+window.title.max-length = 50
+
+[widgets.default.battery]
+show-percentage = true
+warning-level = 30
+critical-level = 10
+
+[widgets.default.time]
+format = "E d, J:mm"
+calendar.format = "J:mm"
+
+calendar.show-events = false
+# calendar.allow-list = ["Home", "Personal"] # show only these calendars
+# calendar.deny-list = ["Work", "Boss"] # show all calendars except these
+
+[widgets.default.meetings]
+title-max-length = 32 # compact title characters (8-80)
+
+[widgets.default.clipboard]
+max-items = 10              # in-memory entries (1-20)
+preview-max-length = 40     # compact preview characters (8-120)
+
+[widgets.default.cpuram]
+show-icon = false
+cpu-warning-level = 70
+cpu-critical-level = 90
+ram-warning-level = 70
+ram-critical-level = 90
+
+[widgets.default.networkactivity]
+# No specific configuration options yet
+
+[widgets.default.wireguard]
+# Legacy single-profile form. Replace these TEST-NET values with your VPN details.
+tunnel-name = "Example WireGuard"
+gateway = "192.0.2.1"
+refresh-interval = 30 # seconds (clamped to 10-600)
+peers = ["Example Router=198.51.100.10", "Example Node=203.0.113.20"]
+# Optional multi-profile form. When present, the connected profile is selected automatically.
+profiles = [
+  { name = "Primary", tunnel-name = "Example Primary", gateway = "192.0.2.1", peers = ["Router=198.51.100.10"] },
+  { name = "Backup", tunnel-name = "Example Backup", gateway = "203.0.113.1", peers = ["Phone=203.0.113.20"] },
+]
+
+[widgets.default.syncthing]
+api-url = "http://127.0.0.1:8384"
+api-key = "" # Syncthing Settings > GUI > API Key
+folder-id = "developer"
+local-name = "Saturn"
+peer-name = "Jupiter"
+# peer-device-id = "" # optional; use when peer-name is ambiguous
+refresh-interval = 15 # seconds (clamped to 5-600)
+
+[widgets.default.performance]
+# Performance mode widget - replaces volume widget
+# Controls energy consumption by adjusting update intervals
+# Modes: battery-saver (default), balanced, max-performance
+
+[widgets.default.reload]
+show-label = false
+label = "Reload"
+
+[widgets.default.claude-usage]
+warning-threshold = 60
+critical-threshold = 80
+
+[widgets.default.codex-usage]
+warning-threshold = 60
+critical-threshold = 80
+
+[popup.default.time]
+view-variant = "box"
+
+[background]
+enabled = true
