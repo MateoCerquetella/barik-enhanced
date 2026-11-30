@@ -1,7 +1,7 @@
 # Porting a widget from Swift to Rust
 
-The Swift app lives in `/home/dyaus/Developer/projects/MateoCerquetella/Barik/barik-enhanced/BarikEnhanced/` (sources) and `/home/dyaus/Developer/projects/MateoCerquetella/Barik/barik-enhanced/BarikEnhancedTests/`.
-Ignore every `*.sync-conflict-*.swift` file: those are stale Syncthing copies.
+The Swift reference sources and tests are available at tag `v1.9.1`
+(`BarikEnhanced/` and `BarikEnhancedTests/`).
 
 ## The contract (read these files first)
 
@@ -56,8 +56,8 @@ pub fn create(cfg: &Table, root: &Config) -> Box<dyn Widget> {
    displayed (the widget is only constructed while displayed), no unbounded caches or
    histories, no polling faster than the Swift app did.
 3. Keep pure logic (parsing, formatting, thresholds, state machines, selection rules) in
-   portable code with unit tests. Port the matching `BarikEnhancedTests/*.swift` cases where they
-   exist. Tests must assert concrete values.
+   portable code with unit tests. Port the matching `BarikEnhancedTests/*.swift` cases from
+   tag `v1.9.1` where they exist. Tests must assert concrete values.
 4. macOS data sources (IOKit, CoreAudio, EventKit, AppKit, HTTP via `ureq`) go behind
    `#[cfg(target_os = "macos")]`, with a non-macOS fallback returning `None`/empty, so
    `cargo test` builds on Linux. `ureq`, `native-tls`, `rusqlite` and all `objc2-*` crates are

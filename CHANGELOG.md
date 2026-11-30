@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Repository
+- Removed the legacy Swift app sources, tests, and Xcode project from `main`; they remain available at tag `v1.9.1`. The app icon and entitlements used by the Rust build now live in `barik-rs/assets/` and `barik-rs/bundle/`.
+
 ## 2.0.1 - 2026-11-30
 
 ### Bug Fixes

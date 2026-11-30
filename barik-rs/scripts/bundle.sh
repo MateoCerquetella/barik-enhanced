@@ -1,12 +1,12 @@
 #!/bin/sh
 # Builds "Barik Enhanced.app" from the Rust crate. Run on macOS.
-#   scripts/bundle.sh             # Apple Silicon build, ad-hoc signed
+#   scripts/bundle.sh             # host-architecture build, ad-hoc signed
 #   UNIVERSAL=1 scripts/bundle.sh # arm64 + x86_64
 #   SIGN_ID="Developer ID Application: ..." scripts/bundle.sh   # real signature + hardened runtime
 set -eu
 cd "$(dirname "$0")/.."
 ROOT=$(pwd)
-ASSETS="$ROOT/../BarikEnhanced/Resources/Assets.xcassets"
+ASSETS="$ROOT/assets/Assets.xcassets"
 VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
 APP="$ROOT/target/Barik Enhanced.app"
 
@@ -41,7 +41,7 @@ cp "$src/Icon 512.png" "$ICONSET/icon_512x512.png"
 cp "$src/Icon 513.png" "$ICONSET/icon_512x512@2x.png"
 iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns"
 
-ENTITLEMENTS="$ROOT/../BarikEnhanced/BarikEnhanced.entitlements"
+ENTITLEMENTS="$ROOT/bundle/BarikEnhanced.entitlements"
 if [ -n "${SIGN_ID:-}" ]; then
     codesign --force --options runtime --timestamp --entitlements "$ENTITLEMENTS" --sign "$SIGN_ID" "$APP"
 else

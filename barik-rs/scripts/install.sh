@@ -15,7 +15,7 @@ die() { printf 'error: %s\n' "$1" >&2; exit 1; }
 [ "$(uname -s)" = Darwin ] || die "run this on macOS"
 major=$(sw_vers -productVersion | cut -d. -f1)
 [ "$major" -ge 14 ] || die "macOS 14 or newer is required (found $(sw_vers -productVersion))"
-[ -d ../BarikEnhanced/Resources ] || die "../BarikEnhanced is missing: copy or sync the whole barik-enhanced repo, not just barik-rs"
+[ -d assets/Assets.xcassets ] && [ -f bundle/Info.plist ] || die "barik-rs is incomplete: assets/Assets.xcassets or bundle/Info.plist is missing"
 
 if ! xcode-select -p >/dev/null 2>&1; then
     say "Installing the Xcode Command Line Tools (needed to link the app)"

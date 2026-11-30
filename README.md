@@ -137,9 +137,9 @@ calendar, location and automation permission prompts need a real bundle.
   Spaces widget)
 - Source builds only: Xcode Command Line Tools and Rust
 
-The original SwiftUI implementation remains in `BarikEnhanced/` and
-`BarikEnhanced.xcodeproj` for reference and rollback. The shipping app is the
-Rust build in `barik-rs/`.
+The original SwiftUI implementation is available at tag
+[`v1.9.1`](https://github.com/MateoCerquetella/barik-enhanced/tree/v1.9.1)
+for reference and rollback. The shipping app is the Rust build in `barik-rs/`.
 
 ## Configuration
 

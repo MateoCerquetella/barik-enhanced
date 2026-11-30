@@ -1,8 +1,8 @@
 # Barik Enhanced (Rust)
 
-A Rust rewrite of the Swift/SwiftUI app in `../BarikEnhanced`. It reads the same
-`~/.barik-config.toml` and uses the same bundle id, so it replaces the Swift app
-in place (stop the Swift app first: only one instance runs at a time).
+A Rust rewrite of the original Swift/SwiftUI app, which remains available at tag
+`v1.9.1`. It reads the same `~/.barik-config.toml` and uses the same bundle id,
+so it replaces the Swift app in place (only one instance runs at a time).
 
 ## Build and run (macOS 14+)
 
