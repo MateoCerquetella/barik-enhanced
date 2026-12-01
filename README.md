@@ -13,8 +13,8 @@ format and the same bundle id, so it replaces the Swift app in place.
 
 ## Features
 
-### Drag & Drop Widget Configurator
-Right-click the menu bar or click the gear icon to open the visual configurator. Drag widgets from the available panel to the active list, reorder them, or remove them. Changes apply instantly.
+### Visual Widget Configurator
+Right-click the menu bar (or click the gear icon) and choose **Configure Widgets** to open the visual configurator. Add widgets from the available list, reorder them with the arrows, or remove them. Changes apply instantly.
 
 ![Widget Configurator](resources/screenshots/configurator.png)
 
@@ -47,20 +47,21 @@ Right-click the menu bar or click the gear icon to open the visual configurator.
 | **Countdown** | Days until a target date |
 | **Keyboard Layout** | Current input source indicator |
 | **Performance Mode** | System performance profile selector |
+| **Reload** | Reload the configuration and refresh widgets |
 
 ### Widget Popups
 
 <p float="left">
-  <img src="resources/screenshots/weather.png" width="280" />
-  <img src="resources/screenshots/volume.png" width="280" />
-  <img src="resources/screenshots/claude-usage.png" width="280" />
+  <img src="resources/screenshots/volume.png" width="280" alt="Volume popup" />
+  <img src="resources/screenshots/claude-usage.png" width="280" alt="Claude Usage popup" />
 </p>
 
 ### Settings Menu
 Click the gear icon at the end of the bar to access:
-- **Configure Widgets** — open the drag & drop configurator
+- **Configure Widgets** — open the visual configurator
+- **Blur Background** — toggle the full-screen blurred wallpaper
 - **Launch at Login** — start Barik Enhanced on boot
-- **About** — credits and version info
+- **About Barik Enhanced** — credits and version info
 - **Quit** — close the app
 
 ## Installation
@@ -248,6 +249,7 @@ default.meetings         default.clipboard        default.dnd
 default.disk             default.uptime           default.pomodoro
 default.performance      default.keyboardlayout   default.claude-usage
 default.codex-usage      default.opencode-usage   default.countdown
+default.reload
 spacer                   divider
 ```
 
