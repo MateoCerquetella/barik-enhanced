@@ -1,3 +1,4 @@
+// Barik Enhanced 2.x is Rust-only; the Swift app was removed in 2.0.
 #![cfg_attr(not(target_os = "macos"), allow(dead_code))]
 
 mod bar;
