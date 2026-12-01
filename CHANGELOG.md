@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Documentation
-- Refreshed the configurator screenshot for the current Rust UI, removed the old weather popup image, and documented the Reload widget and the Blur Background menu item.
+- Refreshed the configurator screenshot, removed the old popup images, and trimmed the README to the install, configuration, performance, and development essentials. Documented the Reload widget and the Blur Background menu item.
 
 ### Repository
 - **Folder rename**: the Rust crate now lives in `barik/` instead of `barik-rs/`. Build and install commands are updated in the README.
