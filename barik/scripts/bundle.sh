@@ -41,7 +41,7 @@ cp "$src/Icon 512.png" "$ICONSET/icon_512x512.png"
 cp "$src/Icon 513.png" "$ICONSET/icon_512x512@2x.png"
 iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns"
 
-ENTITLEMENTS="$ROOT/bundle/BarikEnhanced.entitlements"
+ENTITLEMENTS="$ROOT/bundle/barik.entitlements"
 if [ -n "${SIGN_ID:-}" ]; then
     codesign --force --options runtime --timestamp --entitlements "$ENTITLEMENTS" --sign "$SIGN_ID" "$APP"
 else
