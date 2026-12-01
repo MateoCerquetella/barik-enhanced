@@ -4,14 +4,31 @@
 //! user configs keep working unchanged.
 
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
 use toml::{Table, Value};
 
 pub const DEFAULT_CONFIG: &str = include_str!("default_config.toml");
 
 /// Default bar height in points (Swift `Constants.menuBarHeight`).
 pub const MENU_BAR_HEIGHT: f64 = 55.0;
-/// Height of the native macOS menu bar, used for `height = "menu-bar"`.
+/// Height of the native macOS menu bar, used for `height = "menu-bar"` until the
+/// platform layer reports the real one (it differs per display and macOS version).
 pub const NATIVE_MENU_BAR_HEIGHT: f64 = 24.0;
+
+static MEASURED_MENU_BAR_HEIGHT: AtomicU64 = AtomicU64::new(0);
+
+pub fn set_native_menu_bar_height(h: f64) {
+    if h > 0.0 {
+        MEASURED_MENU_BAR_HEIGHT.store(h.to_bits(), Ordering::Relaxed);
+    }
+}
+
+pub fn native_menu_bar_height() -> f64 {
+    match MEASURED_MENU_BAR_HEIGHT.load(Ordering::Relaxed) {
+        0 => NATIVE_MENU_BAR_HEIGHT,
+        bits => f64::from_bits(bits),
+    }
+}
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct WidgetItem {
@@ -62,7 +79,7 @@ impl Foreground {
     pub fn resolved_height(&self) -> f64 {
         match self.height {
             Height::Default => MENU_BAR_HEIGHT,
-            Height::MenuBar => NATIVE_MENU_BAR_HEIGHT,
+            Height::MenuBar => native_menu_bar_height(),
             Height::Points(v) => v,
         }
     }
@@ -96,7 +113,7 @@ impl Background {
     pub fn resolved_height(&self) -> Option<f64> {
         match self.height {
             Height::Default => None,
-            Height::MenuBar => Some(NATIVE_MENU_BAR_HEIGHT),
+            Height::MenuBar => Some(native_menu_bar_height()),
             Height::Points(v) => Some(v),
         }
     }

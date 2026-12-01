@@ -169,6 +169,9 @@ pub fn run() {
     crate::perf::load();
 
     super::menu::install_edit_menu(mtm);
+    if let Some(menu) = ns_app.mainMenu() {
+        config::set_native_menu_bar_height(menu.menuBarHeight());
+    }
     let app = App::new(mtm, cfg, path);
     let popup_panel = app.popup_panel.clone();
     APP.with(|a| *a.borrow_mut() = Some(app));
