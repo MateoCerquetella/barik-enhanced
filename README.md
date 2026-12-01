@@ -6,7 +6,7 @@
 
 A custom, fully configurable menu bar for macOS. Barik Enhanced started as a
 SwiftUI fork of [Barik](https://github.com/mocki-toki/barik) and is now a native
-Rust app in [`barik-rs/`](barik-rs), with the same `~/.barik-config.toml`
+Rust app in [`barik/`](barik), with the same `~/.barik-config.toml`
 format and the same bundle id, so it replaces the Swift app in place.
 
 ![Menu Bar](resources/screenshots/menubar-full.png)
@@ -103,7 +103,7 @@ Requirements: macOS 14+, the Xcode Command Line Tools, and Rust
 
 ```bash
 git clone https://github.com/MateoCerquetella/barik-enhanced.git
-cd barik-enhanced/barik-rs
+cd barik-enhanced/barik
 scripts/install.sh
 ```
 
@@ -118,7 +118,7 @@ UNIVERSAL=1 scripts/install.sh
 For development, build the bundle and open it directly:
 
 ```bash
-cd barik-rs
+cd barik
 scripts/bundle.sh
 open "target/Barik Enhanced.app"
 
@@ -139,7 +139,7 @@ calendar, location and automation permission prompts need a real bundle.
 
 The original SwiftUI implementation is available at tag
 [`v1.9.1`](https://github.com/MateoCerquetella/barik-enhanced/tree/v1.9.1)
-for reference and rollback. The shipping app is the Rust build in `barik-rs/`.
+for reference and rollback. The shipping app is the Rust build in `barik/`.
 
 ## Configuration
 
@@ -289,17 +289,17 @@ The Rust build is designed to stay idle-quiet:
 
 ```bash
 # from the repository root
-cd barik-rs
+cd barik
 cargo test                       # portable core and widget logic
 cargo clippy --tests
 cargo fmt -- --check
 UNIVERSAL=1 scripts/bundle.sh    # universal, ad-hoc-signed app bundle
 ```
 
-`barik-rs/src/ui/` holds the declarative view tree and layout engine;
-`barik-rs/src/platform/` is the only AppKit code. See
-[`barik-rs/README.md`](barik-rs/README.md) and
-[`barik-rs/PORTING.md`](barik-rs/PORTING.md) for the architecture and porting
+`barik/src/ui/` holds the declarative view tree and layout engine;
+`barik/src/platform/` is the only AppKit code. See
+[`barik/README.md`](barik/README.md) and
+[`barik/PORTING.md`](barik/PORTING.md) for the architecture and porting
 notes.
 
 ## Credits

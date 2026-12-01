@@ -1,6 +1,6 @@
 #!/bin/sh
 # Builds the Rust Barik Enhanced from this checkout and installs it to /Applications.
-# Run on macOS 14+:   barik-rs/scripts/install.sh
+# Run on macOS 14+:   barik/scripts/install.sh
 # Your current "Barik Enhanced.app" is kept as "Barik Enhanced (previous).app" for rollback.
 set -eu
 cd "$(dirname "$0")/.."
@@ -15,7 +15,7 @@ die() { printf 'error: %s\n' "$1" >&2; exit 1; }
 [ "$(uname -s)" = Darwin ] || die "run this on macOS"
 major=$(sw_vers -productVersion | cut -d. -f1)
 [ "$major" -ge 14 ] || die "macOS 14 or newer is required (found $(sw_vers -productVersion))"
-[ -d assets/Assets.xcassets ] && [ -f bundle/Info.plist ] || die "barik-rs is incomplete: assets/Assets.xcassets or bundle/Info.plist is missing"
+[ -d assets/Assets.xcassets ] && [ -f bundle/Info.plist ] || die "barik is incomplete: assets/Assets.xcassets or bundle/Info.plist is missing"
 
 if ! xcode-select -p >/dev/null 2>&1; then
     say "Installing the Xcode Command Line Tools (needed to link the app)"

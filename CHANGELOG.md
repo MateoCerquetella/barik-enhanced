@@ -3,7 +3,8 @@
 ## Unreleased
 
 ### Repository
-- Removed the legacy Swift app sources, tests, and Xcode project from `main`; they remain available at tag `v1.9.1`. The app icon and entitlements used by the Rust build now live in `barik-rs/assets/` and `barik-rs/bundle/`.
+- **Folder rename**: the Rust crate now lives in `barik/` instead of `barik-rs/`. Build and install commands are updated in the README.
+- Removed the legacy Swift app sources, tests, and Xcode project from `main`; they remain available at tag `v1.9.1`. The app icon and entitlements used by the Rust build now live in `barik/assets/` and `barik/bundle/`.
 
 ## 2.0.1 - 2026-11-30
 
@@ -13,7 +14,7 @@
 ## 2.0.0 - 2026-11-30
 
 ### Rewrite
-- **Native Rust app**: The menu bar is now built from `barik-rs/` instead of SwiftUI. It uses the same bundle id and reads `~/.barik-config.toml` unchanged, so it replaces the Swift app in place.
+- **Native Rust app**: The menu bar is now built from `barik/` instead of SwiftUI. It uses the same bundle id and reads `~/.barik-config.toml` unchanged, so it replaces the Swift app in place.
 - **All widgets ported**: The full widget set is available, including Clipboard, OpenCode Usage, Spaces (yabai/AeroSpace/OmniWM), WireGuard, Syncthing, Now Playing, Weather and the usage widgets.
 - **Quieter at idle**: One thread per data source with no overlapping refreshes; hidden widgets stop their pollers; external commands have hard timeouts and are killed with their children; one shared HTTPS client; wallpaper blur and album art are off the main thread.
 - **Universal builds**: `UNIVERSAL=1 scripts/bundle.sh` produces an Apple Silicon + Intel bundle; `scripts/install.sh` installs it over the previous app and keeps a rollback copy.

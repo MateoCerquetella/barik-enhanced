@@ -7,7 +7,7 @@ so it replaces the Swift app in place (only one instance runs at a time).
 ## Build and run (macOS 14+)
 
 ```sh
-cd barik-rs
+cd barik
 cargo run --release                  # quick run from the terminal, no app bundle
 scripts/bundle.sh                    # builds "target/Barik Enhanced.app" (ad-hoc signed)
 open "target/Barik Enhanced.app"
