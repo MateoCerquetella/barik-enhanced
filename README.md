@@ -21,7 +21,12 @@ in place.
 - **Settings** — Configure Widgets, Blur Background, Launch at Login, About, Quit.
 - Light and dark themes, config file watching, no Dock icon.
 
-![Widget Configurator](resources/screenshots/configurator.png)
+<img width="278" height="249" alt="image" src="https://github.com/user-attachments/assets/88e28685-790b-4660-898a-c4d40765ca93" />
+<img width="303" height="653" alt="image" src="https://github.com/user-attachments/assets/bee1aa7e-ae8d-4f86-88a8-404763a32002" />
+<img width="303" height="348" alt="image" src="https://github.com/user-attachments/assets/ba555503-c126-47eb-b634-603c63d39e65" />
+
+
+
 
 ## Install
 
